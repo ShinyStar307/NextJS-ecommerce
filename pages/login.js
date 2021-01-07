@@ -2,14 +2,16 @@ import Layout from '../layouts/Main';
 import Link from 'next/link';
 import { useForm } from "react-hook-form";
 import { server } from '../utils/server'; 
+import { postData } from '../utils/services'; 
 
 const LoginPage = () => {
   const { register, handleSubmit, errors } = useForm();
 
   const onSubmit = async data => {
-    alert(JSON.stringify(data));
-    const res = await fetch(`${server}/api/login/${pid}`);
-    const product = await res.json();
+    const res = await postData(`${server}/api/login`, {
+      email: data.email,
+      password: data.password
+    });
   };
 
   return (
@@ -75,7 +77,7 @@ const LoginPage = () => {
                     <p>Keep me signed in</p>
                   </label>
                 </div>
-                <a href="#" className="form__info__forgot-password">Forgot password?</a>
+                <a href="/forgot-password" className="form__info__forgot-password">Forgot password?</a>
               </div>
 
               <div className="form__btns">
